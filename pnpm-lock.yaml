@@ -790,8 +790,8 @@ importers:
         specifier: ^9.13.1
         version: 9.13.1(supports-color@8.1.1)
       '@launchdarkly/openfeature-node-server':
-        specifier: ^1.4.0
-        version: 1.4.0(@launchdarkly/node-server-sdk@9.13.1(supports-color@8.1.1))(@openfeature/server-sdk@1.23.0(@openfeature/core@1.12.0))
+        specifier: ^2.1.16
+        version: 2.1.16(@launchdarkly/node-server-sdk@9.13.1(supports-color@8.1.1))(@openfeature/server-sdk@1.23.0(@openfeature/core@1.12.0))
       '@openfeature/server-sdk':
         specifier: ^1.23.0
         version: 1.23.0(@openfeature/core@1.12.0)
@@ -2184,19 +2184,22 @@ packages:
   '@launchdarkly/js-sdk-common@2.25.2':
     resolution: {integrity: sha512-l/OJiIGnLS6Qt6J/Lc3KgUXL4vAES5wsxIgNZcw3yCUbDEuTyVR9Qya9Aqy1klg2kF1VsHiY2wvaKimlIZK7+g==}
 
+  '@launchdarkly/js-sdk-common@2.34.0':
+    resolution: {integrity: sha512-Up2h8ctiu9vMAR4xaoAr7S+xVaIT6vjIMiTg2424XCdwliTT6k08Swq1N3y6ttZG3NZ0gW2LDKsznN2Za3vB0g==}
+
   '@launchdarkly/js-server-sdk-common@2.20.1':
     resolution: {integrity: sha512-EJqkXMtr/mIupsBw3PI/nxdmxYPD3kdCwyozgiCz41fG1PXcbT9tlymqNi0znqHGDH99Ru4vSG5YzoP8uqqMZg==}
 
   '@launchdarkly/node-server-sdk@9.13.1':
     resolution: {integrity: sha512-ZVp0PVxns8K8bH9Wd7vtp3GrvSgZK/F88wixB3yl92/4ytYCjyFIQWh3rtbSByNIXC1Ct92JMvDzyTcZdzUnOQ==}
 
-  '@launchdarkly/openfeature-js-server-common@1.1.0':
-    resolution: {integrity: sha512-y9g1ik03wMOimJ3hKJ/YR+omsxb5XP7iqgMDwTgoNiF/i3lzJKPsISBxVKyNSh2ZmHGstDaFroDisYWDjD4w1A==}
+  '@launchdarkly/openfeature-js-server-common@2.2.7':
+    resolution: {integrity: sha512-s0EtnN5ZbNIdjhaIrHfDBl5c1rMtcTfiNUxnSWOvFLhmx809RgFFVhjKN01WLwTyM9Udf2gnJKH2/M/qD3mRPQ==}
     peerDependencies:
       '@openfeature/server-sdk': ^1.16.0
 
-  '@launchdarkly/openfeature-node-server@1.4.0':
-    resolution: {integrity: sha512-eMNLpHIqO85H02ZQZC6XP4zjcxRDWEO49x22RgmQsmb/QesCg3/ZB+18mA1f1q+N5Y0uL1fEe30NINo4Mi1PTw==}
+  '@launchdarkly/openfeature-node-server@2.1.16':
+    resolution: {integrity: sha512-5M1ifV2pQFYauPz/5it1cJesaQAiNiDID85+Oc63296gT7EEmLMOWu83N01+LYFWH33hwJpyaJdL2YeCPaFAkA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@launchdarkly/node-server-sdk': ^9.0.0
@@ -4889,6 +4892,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.1.6:
     resolution: {integrity: sha512-LwaxwyZ72Lk7vZINtNNrywX0ZuLyStrdDtabefZKAY5ZGJhVtgdznluResxNmPitE0SAO+O26sWTHeKSI2wMBA==}
@@ -9693,6 +9697,8 @@ snapshots:
 
   '@launchdarkly/js-sdk-common@2.25.2': {}
 
+  '@launchdarkly/js-sdk-common@2.34.0': {}
+
   '@launchdarkly/js-server-sdk-common@2.20.1':
     dependencies:
       '@launchdarkly/js-sdk-common': 2.25.2
@@ -9706,15 +9712,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@launchdarkly/openfeature-js-server-common@1.1.0(@openfeature/server-sdk@1.23.0(@openfeature/core@1.12.0))':
+  '@launchdarkly/openfeature-js-server-common@2.2.7(@openfeature/server-sdk@1.23.0(@openfeature/core@1.12.0))':
     dependencies:
-      '@launchdarkly/js-sdk-common': 2.25.2
+      '@launchdarkly/js-sdk-common': 2.34.0
       '@openfeature/server-sdk': 1.23.0(@openfeature/core@1.12.0)
 
-  '@launchdarkly/openfeature-node-server@1.4.0(@launchdarkly/node-server-sdk@9.13.1(supports-color@8.1.1))(@openfeature/server-sdk@1.23.0(@openfeature/core@1.12.0))':
+  '@launchdarkly/openfeature-node-server@2.1.16(@launchdarkly/node-server-sdk@9.13.1(supports-color@8.1.1))(@openfeature/server-sdk@1.23.0(@openfeature/core@1.12.0))':
     dependencies:
       '@launchdarkly/node-server-sdk': 9.13.1(supports-color@8.1.1)
-      '@launchdarkly/openfeature-js-server-common': 1.1.0(@openfeature/server-sdk@1.23.0(@openfeature/core@1.12.0))
+      '@launchdarkly/openfeature-js-server-common': 2.2.7(@openfeature/server-sdk@1.23.0(@openfeature/core@1.12.0))
       '@openfeature/server-sdk': 1.23.0(@openfeature/core@1.12.0)
 
   '@leichtgewicht/ip-codec@2.0.5': {}
