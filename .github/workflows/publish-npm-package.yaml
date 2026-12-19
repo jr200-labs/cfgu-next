@@ -1,6 +1,7 @@
 # GENERATED/SHARED WORKFLOW: copied into consuming repos by sync-shared.
 # Do not edit in consuming repos; change jr200-labs/github-action-templates and sync.
 name: publish-npm-package
+run-name: ${{ github.event.client_payload['release-tag'] || format('{0} by @{1}', github.event_name, github.actor) }}
 
 # Triggered by release-please publishing a tag. Builds and publishes the
 # package to npmjs.com via pnpm publish. Verbatim across consumers; each
@@ -11,15 +12,6 @@ on:
     types: [release-published]
   workflow_dispatch:
     inputs:
-      runner:
-        description: Runner pool
-        required: false
-        type: choice
-        default: configured
-        options:
-          - configured
-          - self-hosted
-          - github-hosted
       checkout-ref:
         description: "checkout ref"
         required: false
@@ -50,7 +42,7 @@ jobs:
     with:
       event_name: ${{ toJson(github.event_name) }}
       event: ${{ toJson(github.event) }}
-      runner: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'self-hosted' && 'self-hosted' || github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'github-hosted' && 'ubuntu-latest' || fromJSON(vars.RUNNER_PROFILES)[vars.RUNNER_PROFILE].default }}
+      runner: ${{ fromJSON(vars.RUNNER_PROFILES)[vars.RUNNER_PROFILE].default }}
 
   main:
     needs: configure
@@ -60,7 +52,7 @@ jobs:
       pnpm-run-test: ${{ github.event.inputs.pnpm-run-test || 'true' }}
       pnpm-publish-args: ${{ github.event.inputs.pnpm-publish-args || '' }}
       preview-id: ${{ github.event.inputs.preview-id || '' }}
-      runner: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'self-hosted' && 'self-hosted' || github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'github-hosted' && 'ubuntu-latest' || fromJSON(vars.RUNNER_PROFILES)[vars.RUNNER_PROFILE].default }}
+      runner: ${{ fromJSON(vars.RUNNER_PROFILES)[vars.RUNNER_PROFILE].default }}
     secrets:
       npmjs_api_token: ${{ secrets.NPMJS_API_TOKEN }}
 
