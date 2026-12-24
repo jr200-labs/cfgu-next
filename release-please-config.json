@@ -65,5 +65,6 @@
     ".": {}
   },
   "draft": true,
-  "force-tag-creation": true
+  "force-tag-creation": true,
+  "separate-pull-requests": true
 }
